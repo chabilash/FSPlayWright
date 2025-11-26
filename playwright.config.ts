@@ -15,6 +15,10 @@ export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
+  globalSetup: './globalsetup', //--> This directly calls globalsetup.ts file. (we can give like this also -> globalSetUp: require.resolve('./globalsetup.ts'))
+  globalTeardown: './globalteardown.ts', //--> This directly calls globalteardown.ts file. (we can give like this also -> globalSetUp: require.resolve('./globalteardown.ts'))
+  testMatch:['tests/tf1.spec.ts'], // './' is not given before test, becoz since this config file is in same path as tests
+  //testIgnore: ['tests/tf2.spec.ts'],
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -36,8 +40,21 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setupProject', // This setupProject is used for setup at Project level to run firstly
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: ['tests/setupProject.spec.ts'],
+      
+    },
+    {
+      name: 'teardownProject', // This teardownroject is used for teardown at Project level to run lastly
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: ['tests/teardownProject.spec.ts']
+    },
+    {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setupProject'], // Above setupProject will run firstly before our required Project
+       teardown: 'teardownProject', // teardown is not given as an Object & runs after our required project ran
     },
     /*
     {

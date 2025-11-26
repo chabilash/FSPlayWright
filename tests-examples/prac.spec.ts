@@ -1,12 +1,14 @@
 import { test, expect } from '@playwright/test';
 
+
+/*
 test.skip('Practise test' , async({page}) => {
     await page.goto('https://www.linkedin.com/feed/')
     
 
 })
 
-test('Practise test for new browser & context' , async({page}) => {
+test.skip('Practise test for new browser & context' , async({page}) => {
 
     await page.goto('https://www.linkedin.com/feed/')
     
@@ -25,3 +27,4 @@ test('Practise test for new browser & context' , async({page}) => {
     
 
 });
+*/
