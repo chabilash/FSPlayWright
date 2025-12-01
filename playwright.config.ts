@@ -61,7 +61,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/e2e.spec.ts']
+       testMatch: ['tests/e2eflow.spec.ts']
         
     },
     /*

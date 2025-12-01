@@ -76,7 +76,7 @@ test.skip('TC2', async ({context}) => { //context is a fixture being injected by
 
 })
 
-test.only('Cookies', async ({context}) => {
+test.skip('Cookies', async ({context}) => {
 
     //Cookies:
     // addCookie([c1,c2,c3,....])
@@ -104,3 +104,84 @@ test.only('Cookies', async ({context}) => {
     console.log('Count of Cookies added : ', cookieCount)
 
 })
+
+
+//Let's create a listener for the Events
+test.skip('Events-close', async ({context, browser}) => {
+    context.on('close', () => { // This is the 'close' listener
+        console.log('browserContext got Closed!!')
+    })
+    
+    console.log('Execution started for context-1')
+    let p1 = await context.newPage()
+    await p1.goto('https://podtest.in')
+
+    await context.close() //We are trying to close the context knowingly to check whether .on('close') event is triggered or not.
+
+    console.log('Execution completed for context-1')
+    console.log('Creating new context-2')
+    const c1 = await browser.newContext()
+    c1.on('close', () => { // creating this event listener for the above c1-context created by us manually
+        console.log('browserContext c1 got Closed!!')
+    })
+    const p2 = await c1.newPage()
+    await p2.goto('https://udemy.com')
+    await c1.close()
+    console.log('Executed new context-2')
+
+})
+
+//on Page Event
+test.skip('on Page Event', async ({context , page}) => {
+
+    context.on('page', async (p) => { // here, p is being passed with new page & we can access the new page here with help of 'p'
+        const title = await p.title()
+        console.log('Title of New Page is : ', title)
+        console.log('New page created!!')
+    })
+
+    const p1 = (await context.newPage())
+    const p2 = (await context.newPage())
+    await page.goto('https://google.com') //for this page, event won't trigger, becoz this page already happened in the background before coming to this event line.
+                                          //  so, it doesn't know that this event is present.
+    
+
+
+})
+
+test.skip('event on console', async ({context}) => {
+
+    context.on('console', async (msg) =>{ // When console event is triggered, we will be getting access to object - consoleMessage , where we can print all the cosole logs
+                                 // This consoleMessage contains many methods like text(),type(),page(),args() & location() 
+        console.log(msg.text())
+        console.log(msg.type())
+        console.log('Console Event triggered!!')
+    })
+
+    let p1 = await context.newPage()
+    
+
+})
+
+test.skip('waitForEvent usecase', async ({context}) => {
+
+    //WHEN NEWPAGE IS CREATED, EVENT IS FIRED & Listener waitForEvent() is notified
+    const p1 = await context.newPage()
+
+    /* context.on('page', () =>{ // This is 'page' event we discussed above
+        console.log('New Page created!!')
+    }) */
+
+    // Event is registered & stored in 'p'. Now we can access that page & do what we want to do on that page    
+    const pe1 = await context.waitForEvent('page') // We get access to the newPage
+    await pe1.goto('https://youtube.com')
+    
+    
+    
+
+
+
+})
+
+
+
