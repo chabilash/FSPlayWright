@@ -39,7 +39,7 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    /* {
+    {
       name: 'setupProject', // This setupProject is used for setup at Project level to run firstly
       use: { ...devices['Desktop Chrome'] },
       testMatch: ['tests/setupProject.spec.ts'],
@@ -55,13 +55,13 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setupProject'], // Above setupProject will run firstly before our required Project
        teardown: 'teardownProject', // teardown is not given as an Object & runs after our required project ran
-    }, */
+    },
     {
       name: 'chrome',
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/e2eflow.spec.ts']
+       testMatch: ['tests/pageEvents.spec.ts']
         
     },
     /*
