@@ -40,7 +40,7 @@ test.skip('load Event & waitForEvent', async ({page}) => {
 
 })
 
-test.only('waitForLoadState', async ({page}) => {
+test.skip('waitForLoadState', async ({page}) => {
 
     await page.goto('https://demo.evershop.io/account/login', {waitUntil: 'domcontentloaded'})
     await page.locator("[name='email']").fill("abilashchintalacheruvula@gmail.com")
