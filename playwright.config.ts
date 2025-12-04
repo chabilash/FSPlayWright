@@ -40,7 +40,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     headless: false,
     //navigationTimeout: 30000, // Navigation through diff. URLs timeout
-    actionTimeout: 4000, // setting a global timeout for individual actions to be performed as part of Auto-Waiting
+    actionTimeout: 40000, // setting a global timeout for individual actions to be performed as part of Auto-Waiting
   },
 
   /* Configure projects for major browsers */
@@ -67,7 +67,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/timeOuts.spec.ts']
+       testMatch: ['tests/dropDown-webTables.spec.ts']
         
     },
     /*

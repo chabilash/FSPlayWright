@@ -49,7 +49,7 @@ test.skip('timeOuts', async ({page , context}) => {
 })
 
 
-test.only('Different waitfor() tc', async ({page}) => {
+test.skip('Different waitfor() tc', async ({page}) => {
 
     await page.goto('https://demo.evershop.io/account/login')
     await page.locator("[name='email']").fill("abilashchintalacheruvula@gmail.com")
