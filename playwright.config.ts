@@ -15,6 +15,10 @@ export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,
+  // globalTimeout: 360000000 , //default 'globalTimeout' is 0, If we want to run our execution only for 1hr, then give 60min*60sec*1000ms
+  // timeout: 40*1000, //This is the timeOut applicable to individual tests in the entire suit which are executing. the default value for this timeOut is 30sec.
+                    //If we want to increase, we can give as above.
+
   //globalSetup: './globalsetup', //--> This directly calls globalsetup.ts file. (we can give like this also -> globalSetUp: require.resolve('./globalsetup.ts'))
   //globalTeardown: './globalteardown.ts', //--> This directly calls globalteardown.ts file. (we can give like this also -> globalSetUp: require.resolve('./globalteardown.ts'))
   //testMatch:['tests/tf1.spec.ts'], // './' is not given before test, becoz since this config file is in same path as tests
@@ -35,6 +39,8 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     headless: false,
+    //navigationTimeout: 30000, // Navigation through diff. URLs timeout
+    actionTimeout: 4000, // setting a global timeout for individual actions to be performed as part of Auto-Waiting
   },
 
   /* Configure projects for major browsers */
@@ -61,7 +67,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/locatorMethods.spec.ts']
+       testMatch: ['tests/timeOuts.spec.ts']
         
     },
     /*
