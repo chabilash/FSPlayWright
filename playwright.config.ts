@@ -16,7 +16,7 @@ export default defineConfig({
   /* Run tests in files in parallel */
   fullyParallel: true,
   // globalTimeout: 360000000 , //default 'globalTimeout' is 0, If we want to run our execution only for 1hr, then give 60min*60sec*1000ms
-  // timeout: 40*1000, //This is the timeOut applicable to individual tests in the entire suit which are executing. the default value for this timeOut is 30sec.
+  timeout: 40*1000, //This is the timeOut applicable to individual tests in the entire suit which are executing. the default value for this timeOut is 30sec.
                     //If we want to increase, we can give as above.
 
   //globalSetup: './globalsetup', //--> This directly calls globalsetup.ts file. (we can give like this also -> globalSetUp: require.resolve('./globalsetup.ts'))
@@ -67,7 +67,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/dropDown-webTables.spec.ts']
+       testMatch: ['tests/frameLocator.spec.ts']
         
     },
     /*
