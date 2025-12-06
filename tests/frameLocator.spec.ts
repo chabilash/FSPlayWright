@@ -34,7 +34,7 @@ test.skip('Traversing b/w Tabs TC', async ({page}) => {
     await page.pause()
 })
 
-test.only('iFrames TC', async ({page}) => {
+test.skip('Frame Locator TC', async ({page}) => {
 
     await page.goto('https://selectorshub.com/iframe-scenario/')
 
