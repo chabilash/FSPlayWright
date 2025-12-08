@@ -106,8 +106,8 @@ test.skip('Shadow DOM - Handling', async ({page}) => {
 test.skip('Scrolling down the page', async ({page}) => {
 
     await page.goto('https://testautomationpractice.blogspot.com/')
-    // await page.locator("[name='email']").fill("abilashchintalacheruvula@gmail.com")
-    // await page.locator("[name='password']").fill("Note@8008")
+    // await page.locator("input[name='email']").fill("abilashchintalacheruvula@gmail.com")
+    // await page.locator("input[name='password']").fill("Note@8008")
     // await page.locator("[type='submit']").click() 
 
     // There are 4 ways to Scroll
@@ -144,3 +144,4 @@ test.skip('Scrolling down the page', async ({page}) => {
     await page.pause()
 
 })
+
