@@ -67,7 +67,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'],
         baseURL : "https://udemy.com",
        },
-       testMatch: ['tests/frames_mouse_keyboard.spec.ts']
+       testMatch: ['tests/JSCode-shadowDOM-scrolling.spec.ts']
         
     },
     /*
